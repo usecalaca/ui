@@ -94,3 +94,33 @@ describe("skin sets switch by name", () => {
     );
   });
 });
+
+describe("skin icon variants", () => {
+  const set = skinSets.all;
+  if (!set) throw new Error("skinSets.all is missing");
+
+  test("every skin in a set gets a rule that shows only its own variants", () => {
+    const css = skinSetCss(set);
+    for (const skin of [set.default, ...set.scoped]) {
+      expect(css).toContain(`[data-icon-skin="${skin.name}"]`);
+    }
+    /* A scoped rule uses nearest-region scoping: it excludes a different
+     * region nested inside its own. */
+    expect(css).toContain(`[data-icon-skin="calaca"]:where(:where([data-skin="calaca"], [data-skin="calaca"] *):not(`);
+    /* The set's default also shows where no region exists — the skeleton. */
+    expect(css).toContain(`[data-icon-skin="bare"]`);
+    expect(css).toContain(`:not(:where([data-skin], [data-skin] *))`);
+  });
+
+  test("a standalone skin stylesheet shows its variants outside regions too", () => {
+    const css = skinCss(skins.base as Skin);
+    expect(css).toContain(`[data-icon-skin="base"]:where(`);
+    expect(css).toContain(`:not(:where([data-skin], [data-skin] *))`);
+  });
+
+  test("the core hides every variant", async () => {
+    const core = await Bun.file(join(packageRoot, "src", "core", "icon.css")).text();
+    expect(core).toContain("[data-icon-skin]");
+    expect(core).toContain("display: none");
+  });
+});

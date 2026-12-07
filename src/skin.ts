@@ -1,3 +1,4 @@
+import { icon } from "./contracts/icon.ts";
 import { CA_TOKEN_ALIASES, CALACA_TOKENS, type CalacaToken } from "./tokens.ts";
 
 /**
@@ -101,7 +102,8 @@ export function skinCss(skin: Skin, generator = `skins/${skin.name}.ts by \`bun 
     ([className, applies]) => `@utility ${className} {\n${applies.map((line) => `  @apply ${line};`).join("\n")}\n}`,
   );
   const tokens = tokenCss(skin, "root");
-  return `${header}\n${tokens ? `${tokens}\n\n` : ""}${rules.join("\n\n")}\n`;
+  const iconRule = iconVariantRule(skin.name, true);
+  return `${header}\n${tokens ? `${tokens}\n\n` : ""}${rules.join("\n\n")}\n\n${iconRule}\n`;
 }
 
 /**
@@ -142,15 +144,35 @@ export function extensionOf(skin: Skin, base: Skin): Record<string, string[]> {
 }
 
 /**
- * Matches elements whose nearest skin region is `name`: inside a region with
- * that name, and not inside a different region nested within it. Known limit:
- * the same skin as an outer and an inner region around another skin
- * (base > calaca > base) resolves to the default for the innermost part.
+ * Element selector matching when the nearest skin region is `name`: inside a
+ * region with that name, and not inside a different region nested within it.
+ * Known limit: the same skin as an outer and an inner region around another
+ * skin (base > calaca > base) resolves to the default for the innermost part.
  */
-export function skinVariant(name: string): string {
+export function skinSelector(name: string): string {
   const region = `[data-skin="${name}"]`;
   const other = `${region} [data-skin]:not(${region})`;
-  return `@custom-variant skin-${name} (&:where(${region}, ${region} *):not(:where(${other}, ${other} *)));`;
+  return `:where(${region}, ${region} *):not(:where(${other}, ${other} *))`;
+}
+
+export function skinVariant(name: string): string {
+  return `@custom-variant skin-${name} (&${skinSelector(name)});`;
+}
+
+/**
+ * The rule that shows one skin's icon variants. Markup may tag several
+ * sibling elements with data-icon-skin="<name>"; the core hides them all
+ * (src/core/icon.css) and the generated skin CSS shows only the variant of
+ * the nearest data-skin region. With `alsoOutsideRegions` — a skin set's
+ * default skin, or a standalone stylesheet's only skin — the variant also
+ * shows where no region exists at all: the skeleton's place. Plain rules on
+ * purpose, so every build mode ships them; a host may still override.
+ */
+export function iconVariantRule(name: string, alsoOutsideRegions = false): string {
+  const scope = alsoOutsideRegions
+    ? `:is(${skinSelector(name)}, :not(:where([data-skin], [data-skin] *)))`
+    : skinSelector(name);
+  return `[${icon.skinAttribute}="${name}"]:where(${scope}) {\n  display: inline-block;\n}`;
 }
 
 export function skinSetCss(set: SkinSet): string {
@@ -166,5 +188,6 @@ export function skinSetCss(set: SkinSet): string {
     ];
     return `@utility ${className} {\n${applies.map((line) => `  @apply ${line};`).join("\n")}\n}`;
   });
-  return `${header}\n${variants.join("\n")}\n\n${tokens.join("\n\n")}\n\n${rules.join("\n\n")}\n`;
+  const iconRules = [iconVariantRule(set.default.name, true), ...set.scoped.map((skin) => iconVariantRule(skin.name))];
+  return `${header}\n${variants.join("\n")}\n\n${tokens.join("\n\n")}\n\n${rules.join("\n\n")}\n\n${iconRules.join("\n\n")}\n`;
 }

@@ -69,7 +69,7 @@ html #cc-main {
  * construction, not mirrored selectors. Those names never appear in
  * scanned content, so this safelist keeps them emitted under
  * content-scanned builds. */
-@source inline("ca-button ca-button--md ca-button--primary ca-button--secondary ca-accordion ca-accordion__item ca-accordion__trigger ca-accordion__content ca-badge ca-badge--neutral ca-heading ca-heading--sm ca-text ca-text--sm ca-switch ca-switch__input ca-table ca-table__caption ca-dialog");
+@source inline("ca-button ca-button--md ca-button--primary ca-button--secondary ca-accordion ca-accordion__item ca-accordion__trigger ca-accordion__content ca-badge ca-badge--neutral ca-heading ca-heading--sm ca-text ca-text--sm ca-switch ca-switch__input ca-table ca-table__caption ca-dialog ca-dialog__title");
 
 /* Leftover vendor chrome the stamped components do not own. The vendor
  * stylesheet sits in @layer consent-vendor below the utilities, so
@@ -86,6 +86,48 @@ html #cc-main .cm__btn-group,
 html #cc-main .pm__footer,
 html #cc-main .pm__btn-group {
   gap: calc(var(--spacing, 0.25rem) * 2);
+}
+
+/* The adopted modal sits inside ca-dialog, which already pads its
+ * content: the vendor's own inline padding would inset it twice and leave
+ * too little room for the title row and the action row. */
+html #cc-main .ca-dialog > :is(.pm__header, .pm__body, .pm__footer) {
+  padding-inline: 0;
+}
+
+/* Up to 640px the vendor pads with !important from inside its layer, which
+ * no unlayered rule can outrank. An equal negative margin cancels it. */
+@media screen and (max-width: 640px) {
+  html #cc-main .ca-dialog > :is(.pm__header, .pm__body, .pm__footer) {
+    margin-inline: -0.9em;
+  }
+
+  /* One long word ("Cookievoorkeuren") has to fit beside the close button
+   * at 320px. */
+  html #cc-main .ca-dialog .pm__title {
+    font-size: var(--text-base, 1rem);
+  }
+}
+
+html #cc-main .ca-dialog > .pm__header {
+  gap: calc(var(--spacing, 0.25rem) * 2);
+}
+
+/* The title yields to the close button: it shrinks, and a word wider than
+ * the row breaks instead of pushing the button out. */
+html #cc-main .ca-dialog .pm__title {
+  min-inline-size: 0;
+  margin-inline-end: 0;
+  overflow-wrap: anywhere;
+}
+
+html #cc-main .ca-dialog .pm__close-btn {
+  flex: none;
+}
+
+/* Long labels wrap to a next row instead of leaving the dialog. */
+html #cc-main .ca-dialog :is(.pm__footer, .pm__btn-group) {
+  flex-wrap: wrap;
 }
 
 html #cc-main .pm__section--toggle {

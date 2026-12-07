@@ -1,7 +1,8 @@
 /**
- * Scroll area: a scrollable region with custom scrollbars. Custom-scrollbar
- * DOMs (Base UI ScrollArea, shadcn ScrollArea) render a viewport, content,
- * a scrollbar per axis with a thumb, and an optional corner.
+ * Scroll area: a scrollable region with custom scrollbars. The viewport
+ * scrolls natively; `dist/ca-scroll-area.js` renders a scrollbar per
+ * overflowing axis with a thumb, and an optional corner — no external
+ * library needed.
  */
 export const scrollArea = {
   name: "scroll-area",

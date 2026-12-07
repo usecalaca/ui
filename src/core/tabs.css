@@ -4,7 +4,8 @@
  * the markup carries the ARIA roles and states.
  */
 @utility ca-tabs {
-  @apply box-border grid min-w-0;
+  /* The column may shrink below the row, so the row scrolls instead of widening the page. */
+  @apply box-border grid min-w-0 grid-cols-[minmax(0,1fr)];
 }
 
 /* The row scrolls sideways when the tabs do not fit, instead of wrapping. */

@@ -1,55 +1,73 @@
 /*
- * App shell structure: a viewport-height grid with a navigation column that
- * spans the shell's full height, a header and a main region — the nav is the
- * first child, so grid auto-flow fills the right column. The root is a size
+ * App shell structure: a viewport-height grid whose template is data.
+ * --ca-shell-template holds the whole grid-template shorthand, so any
+ * arrangement of named areas is one declaration, not a new modifier or
+ * part — add a second column, a footer row or a mirrored nav by setting
+ * the variable and giving your own elements a plain [grid-area:*]
+ * utility. The default is a nav column spanning the full height at the
+ * inline start with a header and main beside it. The root is a size
  * container: at 48rem and wider (the ca-app-shell-wide variant in
- * tokens.css) the nav docks in the grid; narrower it is a [popover] drawer
- * docked to the inline-start edge — the toggle opens it and the browser
- * handles Escape, light dismiss and focus return, no script. Collapse is
- * host state: data-collapsed on the root shrinks the nav column to zero, or
- * to an icon rail when ca-app-shell--rail points --ca-shell-collapsed-w
- * at --ca-shell-rail-w.
+ * tokens.css) the nav docks in its area; narrower it is a [popover]
+ * drawer — the toggle opens it and the browser handles Escape, light
+ * dismiss and focus return, no script. Collapse is host state:
+ * data-collapsed on the root shrinks the nav track to
+ * --ca-shell-collapsed-w (zero, or an icon rail with ca-app-shell--rail).
  */
 @utility ca-app-shell {
-  @apply @container box-border grid h-dvh grid-cols-[auto_1fr] grid-rows-[auto_1fr] overflow-hidden;
+  @apply @container grid h-dvh overflow-hidden;
+  grid-template: var(--ca-shell-template,
+    "nav header" auto
+    "nav main" 1fr /
+    auto 1fr);
 }
 
 /*
- * The navigation column. As a popover it docks to the inline-start edge and
- * fills the viewport height: the UA gives [popover] fixed + inset:0, so with a
- * fixed inline-size and no margins the over-constrained inline axis resolves
- * to the start edge in either direction. A non-open popover is display:none,
- * so it only needs a display when docked (wide); opening is native. It
- * scrolls itself and clips horizontally, so labels hide cleanly in the rail.
+ * The navigation. It owns the "nav" grid area, so its place in the layout
+ * comes from the template, not from DOM order or per-part placement rules.
+ * As a popover it docks through over-constrained insets: the UA gives
+ * [popover] fixed + inset:0, so with zero margins and a fixed inline-size
+ * the inline axis resolves to the start edge — ms-auto on the element
+ * pushes it to the end edge instead. A non-open popover is display:none,
+ * so it only needs a display when docked (wide); opening is native. The
+ * UA gives [popover] height:fit-content, so h-auto restores the
+ * over-constrained inset resolution in the drawer and lets the grid
+ * stretch the box to its area when docked. It scrolls itself and clips
+ * horizontally, so labels hide cleanly in the rail.
  */
 @utility ca-app-shell__nav {
-  @apply m-0 box-border h-auto [inline-size:var(--ca-shell-nav-w,16rem)] max-w-dvw overflow-x-clip overflow-y-auto;
-  @apply ca-app-shell-wide:static ca-app-shell-wide:block ca-app-shell-wide:row-span-full;
+  @apply m-0 box-border h-auto overflow-x-clip overflow-y-auto
+    [grid-area:nav]
+    [inline-size:var(--ca-shell-nav-w,16rem)]
+    max-w-dvw;
+  /* Room for the home indicator when the drawer fills a phone screen;
+   * navigation is never useful on paper. */
+  @apply pb-[env(safe-area-inset-bottom)] print:hidden;
+  @apply ca-app-shell-wide:static ca-app-shell-wide:block;
   @apply ca-app-shell-wide:ca-collapsed:[inline-size:var(--ca-shell-collapsed-w,0)];
 }
 
-/* Explicitly in the second column: narrow, the empty nav column collapses
- * to zero and the header stretches across. */
+/* The bar above the content — the "header" grid area. */
 @utility ca-app-shell__header {
-  @apply col-start-2 box-border flex min-w-0 items-center;
+  @apply box-border flex min-w-0 items-center [grid-area:header];
 }
 
-/* The content scrolls inside the shell; the page itself never scrolls.
- * col-start-2 keeps it out of the (possibly empty) nav column. */
+/* The scrollable content region — the "main" grid area; the page itself
+ * never scrolls. */
 @utility ca-app-shell__main {
-  @apply col-start-2 min-h-0 min-w-0 overflow-y-auto;
+  @apply min-w-0 overflow-y-auto [grid-area:main];
 }
 
 /* The drawer button: at least 24x24px everywhere (WCAG 2.5.8) and 44x44px
  * to touch. It only exists where the nav is a popover, so it hides at wide. */
 @utility ca-app-shell__toggle {
-  @apply relative m-0 box-border inline-flex [min-block-size:1.5rem] [min-inline-size:1.5rem] shrink-0 cursor-pointer items-center justify-center [font-family:inherit];
+  @apply relative m-0 box-border inline-flex [min-block-size:1.5rem] [min-inline-size:1.5rem] cursor-pointer items-center justify-center [font-family:inherit];
   @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
   @apply pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_2.75rem)/2))];
-  @apply ca-app-shell-wide:hidden;
+  @apply ca-app-shell-wide:hidden print:hidden;
 }
 
-/* Collapse target: shrink to an icon rail instead of zero width. */
+/* Collapse target: shrink to an icon rail instead of zero width;
+ * --ca-shell-collapsed-w sets a custom rail width. */
 @utility ca-app-shell--rail {
-  @apply [--ca-shell-collapsed-w:var(--ca-shell-rail-w,3.5rem)];
+  @apply [--ca-shell-collapsed-w:3.5rem];
 }

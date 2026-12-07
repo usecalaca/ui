@@ -266,12 +266,27 @@ export async function watchBuild(options: Options, argv: string[], cwd = process
     });
     if ((await child.exited) !== 0) console.error("build failed; watching for the next change");
   };
-  await rebuild();
+  // One build at a time: a change during a build runs another one after it,
+  // so an older build can never finish last.
+  let building: Promise<void> | undefined;
+  let stale = false;
+  const build = () => {
+    stale = true;
+    building ??= (async () => {
+      while (stale) {
+        stale = false;
+        await rebuild();
+      }
+      building = undefined;
+    })();
+    return building;
+  };
   let timer: ReturnType<typeof setTimeout> | undefined;
   const schedule = () => {
     clearTimeout(timer);
-    timer = setTimeout(rebuild, 100);
+    timer = setTimeout(build, 100);
   };
+  // Watch before the first build: a change made while it runs must not be lost.
   const targets = await watchDirectories(options, cwd);
   for (const dir of targets) {
     try {
@@ -281,6 +296,7 @@ export async function watchBuild(options: Options, argv: string[], cwd = process
     }
   }
   console.log(`watching ${targets.size} ${targets.size === 1 ? "directory" : "directories"}`);
+  await build();
   return new Promise(() => {});
 }
 

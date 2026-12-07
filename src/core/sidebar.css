@@ -1,12 +1,61 @@
-/* Sidebar structure: groups of links stacked in a column. */
+/* Sidebar structure: groups of links stacked in a column. relative
+ * isolate scopes the glide's negative z-index to the rail. */
 @utility ca-sidebar {
-  @apply box-border grid min-w-0 content-start;
+  @apply relative isolate box-border grid min-w-0 content-start;
+}
+
+/* The brand row above the groups: a mark and a name. When the app shell
+ * around it collapses to its rail, the name folds away so only the mark
+ * stays. */
+@utility ca-sidebar__brand {
+  @apply m-0 box-border flex min-w-0 items-center no-underline ca-collapsed:justify-center;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+  @apply pointer-coarse:[min-block-size:2.75rem];
+}
+
+@utility ca-sidebar__brand-mark {
+  @apply flex shrink-0 items-center;
+}
+
+@utility ca-sidebar__brand-name {
+  @apply m-0 min-w-0 overflow-hidden whitespace-nowrap [max-inline-size:16rem];
+  @apply ca-collapsed:[max-inline-size:0] ca-collapsed:opacity-0;
 }
 
 @utility ca-sidebar__group {
   @apply grid min-w-0;
 }
 
+/* A <summary> heading a collapsible <details> group: an icon/label/state row
+ * like a link, plus a border-drawn chevron the core turns over while open.
+ * Borders, not a mask, so the skin keeps background-color free for the
+ * hover state — and forced colors still draw the chevron. */
+@utility ca-sidebar__group-label {
+  @apply relative m-0 box-border flex min-w-0 cursor-pointer list-none items-center text-start [&::-webkit-details-marker]:hidden ca-collapsed:justify-center;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+  @apply pointer-coarse:[min-block-size:2.75rem];
+
+  /* The rail has no room for a chevron; the group opens as a flyout instead. */
+  @apply ca-collapsed:[&::after]:hidden;
+
+  &::after {
+    content: "";
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    border-inline-end: 0.125em solid currentColor;
+    border-block-end: 0.125em solid currentColor;
+    rotate: 45deg;
+    translate: 0 -0.125em;
+  }
+  :where([open]) > &::after {
+    rotate: -135deg;
+    translate: 0 0.125em;
+  }
+}
+
+/* Group headings have no place in an icon rail — the skin hides them. */
 @utility ca-sidebar__heading {
   @apply m-0;
 }
@@ -21,7 +70,66 @@
 
 /* Links fill the row; at least 44px tall to touch. */
 @utility ca-sidebar__link {
-  @apply box-border flex items-center no-underline;
+  @apply box-border flex items-center no-underline ca-collapsed:justify-center;
   @apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring;
   @apply pointer-coarse:[min-block-size:2.75rem];
+}
+
+/* The leading icon never shrinks; the label takes the space and folds away
+ * in a collapsed rail; the trailing state slot (badge, count) sits at the
+ * end and folds with it, leaving the icon centred. */
+@utility ca-sidebar__icon {
+  @apply flex shrink-0 items-center;
+}
+
+@utility ca-sidebar__label {
+  @apply m-0 min-w-0 overflow-hidden whitespace-nowrap [max-inline-size:12rem];
+  @apply ca-collapsed:[max-inline-size:0] ca-collapsed:opacity-0;
+}
+
+@utility ca-sidebar__state {
+  @apply ms-auto flex shrink-0 overflow-hidden;
+  @apply ca-collapsed:ms-0 ca-collapsed:[max-inline-size:0] ca-collapsed:opacity-0;
+}
+
+/*
+ * The rail flyout: a tooltip-like box that shows a folded item's name
+ * beside the rail. As with ca-tooltip__popup, a behavior owns placement
+ * and open state — the contract owns the readable box.
+ */
+@utility ca-sidebar__flyout {
+  @apply z-50 box-border block w-max max-w-[min(20rem,calc(100vw-2rem))];
+}
+
+/* Hover glide (src/behavior/sidebar-glide.ts): one shared highlight that
+ * slides to the row under the pointer or keyboard focus. The behavior
+ * positions it, copies the row's radius, and marks the sidebar
+ * data-ca-glide. */
+@utility ca-sidebar__glide {
+  @apply pointer-events-none absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 150ms;
+
+  &[data-visible] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      translate 300ms var(--ease-emphasis),
+      inline-size 300ms var(--ease-emphasis),
+      block-size 300ms var(--ease-emphasis),
+      opacity 150ms;
+  }
+}
+
+/* While the behavior's data-ca-glide flag is set (hover-capable devices
+ * only), the shared highlight is the fill — a row's own hover fill would
+ * paint twice. Unlayered so it beats skin interact: fills; text-color
+ * hovers and the aria-current fill stay. */
+.ca-sidebar[data-ca-glide] :is(.ca-sidebar__link, .ca-sidebar__group-label):is(:hover, :focus-visible) {
+  background-color: transparent;
 }

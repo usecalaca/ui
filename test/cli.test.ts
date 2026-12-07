@@ -165,7 +165,9 @@ describe("calaca skin build in a project outside the package", () => {
     );
     try {
       const out = join(project, "public", "watched.css");
-      await waitFor(async () => (await Bun.file(out).exists()) && (await Bun.file(out).text()).includes("rounded-none"));
+      // The cold watcher start compiles the whole stylesheet — under parallel
+      // test load that can pass the 15s default, so give it most of the test's time.
+      await waitFor(async () => (await Bun.file(out).exists()) && (await Bun.file(out).text()).includes("rounded-none"), 25_000);
       await Bun.write(
         join(project, "skins", "plain.ts"),
         `import { defineSkin } from "@usecalaca/ui";
@@ -177,7 +179,39 @@ export default defineSkin("plain", { "ca-button": "rounded-full border-2" });
       child.kill();
       await child.exited;
     }
-  }, 30_000);
+  }, 45_000);
+
+  test("--watch picks up a change made during the first build", async () => {
+    const skin = join(project, "skins", "early.ts");
+    const started = join(project, "public", "early-started");
+    // The first version holds its build open, so the change lands inside it.
+    await Bun.write(
+      skin,
+      `import { defineSkin } from "@usecalaca/ui";
+await Bun.write(${JSON.stringify(started)}, "");
+await Bun.sleep(2000);
+export default defineSkin("early", { "ca-button": "rounded-none border-2" });
+`,
+    );
+    const child = Bun.spawn(
+      ["bun", cli, "skin", "build", "skins/early.ts", "-o", "public/early.css", "--watch"],
+      { cwd: project, stdout: "pipe", stderr: "pipe" },
+    );
+    try {
+      const out = join(project, "public", "early.css");
+      await waitFor(() => Bun.file(started).exists(), 25_000);
+      await Bun.write(
+        skin,
+        `import { defineSkin } from "@usecalaca/ui";
+export default defineSkin("early", { "ca-button": "rounded-full border-2" });
+`,
+      );
+      await waitFor(async () => (await Bun.file(out).exists()) && (await Bun.file(out).text()).includes("rounded-full"));
+    } finally {
+      child.kill();
+      await child.exited;
+    }
+  }, 45_000);
 });
 
 describe("calaca css build in a project outside the package", () => {

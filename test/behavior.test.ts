@@ -58,7 +58,8 @@ test("the copy script stays under 1 KB gzipped and imports without a DOM", async
   await import("../src/behavior/copy.ts");
 });
 
-for (const [entry, budget] of [["date-range", 1024], ["editor", 1536]] as const) {
+// The scroll area renders and drags its own scrollbars, so it gets 1.5 KB.
+for (const [entry, budget] of [["date-range", 1024], ["editor", 1536], ["scroll-area", 1536], ["sidebar-glide", 1024], ["navbar-glide", 1024]] as const) {
   test(`the ${entry} script stays under ${budget / 1024} KB gzipped and imports without a DOM`, async () => {
     const result = await Bun.build({ entrypoints: [join(packageRoot, `src/behavior/${entry}.ts`)], minify: true });
     expect(result.success).toBe(true);

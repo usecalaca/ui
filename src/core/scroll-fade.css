@@ -1,0 +1,147 @@
+/*
+ * Scroll fade: masks the edges of a scroller that still hides content, so
+ * overflow reads as "scroll for more". One <number> progress variable per
+ * edge is animated by a scroll-driven animation (Chrome/Edge 120+, Safari
+ * 26+) over the --ca-scroll-fade-travel distance nearest that edge. An axis
+ * that does not overflow has an inactive timeline, so its fade never
+ * renders; without scroll-driven animations every variable keeps its 0
+ * initial value, so content always stays readable. The skin sets the fade
+ * depth (--ca-scroll-fade-size) and the direction modifiers zero an axis'
+ * --ca-sf-select-* flags.
+ */
+/* inherits: true so the --cue pseudo-elements can read the same progress. */
+@property --ca-sf-bs {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --ca-sf-be {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --ca-sf-is {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --ca-sf-ie {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes ca-sf-bs {
+  from { --ca-sf-bs: 0 }
+  to { --ca-sf-bs: 1 }
+}
+@keyframes ca-sf-be {
+  from { --ca-sf-be: 1 }
+  to { --ca-sf-be: 0 }
+}
+@keyframes ca-sf-is {
+  from { --ca-sf-is: 0 }
+  to { --ca-sf-is: 1 }
+}
+@keyframes ca-sf-ie {
+  from { --ca-sf-ie: 1 }
+  to { --ca-sf-ie: 0 }
+}
+
+@utility ca-scroll-fade {
+  /* Hidden depth at each edge: size × progress × selection. */
+  --ca-sf-band-bs: calc(var(--ca-scroll-fade-size, 0px) * var(--ca-sf-bs) * var(--ca-sf-select-bs, 1));
+  --ca-sf-band-be: calc(var(--ca-scroll-fade-size, 0px) * var(--ca-sf-be) * var(--ca-sf-select-be, 1));
+  --ca-sf-band-is: calc(var(--ca-scroll-fade-size, 0px) * var(--ca-sf-is) * var(--ca-sf-select-is, 1));
+  --ca-sf-band-ie: calc(var(--ca-scroll-fade-size, 0px) * var(--ca-sf-ie) * var(--ca-sf-select-ie, 1));
+
+  /* An eased ramp dissolves content into the surface instead of a clipped line. */
+  --ca-sf-mask-bs: linear-gradient(to bottom, #0000, #0007 calc(var(--ca-sf-band-bs) * 0.55), #000 var(--ca-sf-band-bs));
+  --ca-sf-mask-be: linear-gradient(to top, #0000, #0007 calc(var(--ca-sf-band-be) * 0.55), #000 var(--ca-sf-band-be));
+  --ca-sf-mask-is: linear-gradient(var(--ca-sf-dir-is, to right), #0000, #0007 calc(var(--ca-sf-band-is) * 0.55), #000 var(--ca-sf-band-is));
+  --ca-sf-mask-ie: linear-gradient(var(--ca-sf-dir-ie, to left), #0000, #0007 calc(var(--ca-sf-band-ie) * 0.55), #000 var(--ca-sf-band-ie));
+
+  /* Gradients are physical directions, so the inline pair swaps under rtl. */
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    --ca-sf-dir-is: to left;
+    --ca-sf-dir-ie: to right;
+  }
+
+  /* A 0px band collapses a layer to opaque, so intersect stays identity. */
+  mask-image:
+    var(--ca-sf-mask-bs),
+    var(--ca-sf-mask-be),
+    var(--ca-sf-mask-is),
+    var(--ca-sf-mask-ie);
+  mask-composite: intersect;
+
+  /* The 0.1px epsilon keeps stale progress off the endpoints when content collapses. */
+  @supports (animation-timeline: scroll()) {
+    animation-name: ca-sf-bs, ca-sf-be, ca-sf-is, ca-sf-ie;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline:
+      scroll(self block),
+      scroll(self block),
+      scroll(self inline),
+      scroll(self inline);
+    animation-range:
+      0.1px max(0.1px, var(--ca-scroll-fade-travel, 2rem)),
+      min(calc(100% - var(--ca-scroll-fade-travel, 2rem)), calc(100% - 0.1px)) calc(100% - 0.1px),
+      0.1px max(0.1px, var(--ca-scroll-fade-travel, 2rem)),
+      min(calc(100% - var(--ca-scroll-fade-travel, 2rem)), calc(100% - 0.1px));
+  }
+}
+
+/* One bob; --ca-sf-cue-bob flips it per edge. */
+@keyframes ca-sf-cue {
+  50% { transform: translateY(var(--ca-sf-cue-bob, 3px)) }
+}
+
+/*
+ * --cue pins a chevron inside each block edge that still hides content. The
+ * pseudo-elements ride the scrolled content as zero-height sticky boxes: the
+ * end cue stays pinned just inside the scrollport while items flow beneath
+ * it, the start cue once content above exists. Each fades out through the
+ * same <number> progress the mask reads, so a --x scroller or an axis without
+ * overflow shows no cue, and unsupported browsers show none at all. The cue
+ * sinks into the fade band — its base melts into the masked content while
+ * the chevron stays crisp — and it never catches clicks.
+ */
+@utility ca-scroll-fade--cue {
+  --ca-sf-cue-inset: calc(var(--ca-scroll-fade-size, 1.5rem) * 0.5);
+
+  /* A chevron is a rotated "┌" corner: top + left borders, turned ±135deg. */
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+    position: sticky;
+    inline-size: var(--ca-sf-cue-w, 0.5rem);
+    block-size: var(--ca-sf-cue-h, 0.5rem);
+    margin-inline: auto;
+    pointer-events: none;
+    border-color: var(--ca-scroll-fade-cue-ink, currentColor);
+    border-style: solid;
+    border-width: var(--ca-sf-cue-weight, 0.1875rem) 0 0 var(--ca-sf-cue-weight, 0.1875rem);
+  }
+  &::before {
+    rotate: 45deg;
+    inset-block-start: var(--ca-sf-cue-inset);
+    margin-block-end: calc(-1 * var(--ca-sf-cue-h, 0.5rem));
+    opacity: calc(var(--ca-sf-bs) * var(--ca-sf-select-bs, 1));
+    --ca-sf-cue-bob: -3px;
+  }
+  &::after {
+    rotate: 225deg;
+    inset-block-end: var(--ca-sf-cue-inset);
+    margin-block-start: calc(-1 * var(--ca-sf-cue-h, 0.5rem));
+    opacity: calc(var(--ca-sf-be) * var(--ca-sf-select-be, 1));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before,
+    &::after { animation: ca-sf-cue 1.8s ease-in-out infinite }
+  }
+}

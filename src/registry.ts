@@ -1,6 +1,7 @@
 import { accordion } from "./contracts/accordion.ts";
 import { alert } from "./contracts/alert.ts";
 import { appShell } from "./contracts/app-shell.ts";
+import { authShell } from "./contracts/auth-shell.ts";
 import { avatar } from "./contracts/avatar.ts";
 import { badge } from "./contracts/badge.ts";
 import { breadcrumb } from "./contracts/breadcrumb.ts";
@@ -45,6 +46,7 @@ import { select } from "./contracts/select.ts";
 import { icon } from "./contracts/icon.ts";
 import { promptInput } from "./contracts/prompt-input.ts";
 import { scrollArea } from "./contracts/scroll-area.ts";
+import { scrollFade } from "./contracts/scroll-fade.ts";
 import { separator } from "./contracts/separator.ts";
 import { sheet } from "./contracts/sheet.ts";
 import { sidebar } from "./contracts/sidebar.ts";
@@ -74,7 +76,7 @@ export interface Contract {
 }
 
 /** Every element contract (components). */
-export const contracts: readonly Contract[] = [button, card, field, input, select, combobox, dateRange, checkbox, radio, toggle, fileUpload, editor, badge, alert, toast, progress, spinner, skeleton, emptyState, dialog, sheet, dropdown, popover, tooltip, accordion, tabs, appShell, navbar, sidebar, breadcrumb, pagination, stepper, avatar, table, stat, timeline, icon, promptInput, scrollArea, separator, container, stack, cluster, grid, section, heading, text, prose, link, code, codeBlock, kbd, eyebrow, checkList];
+export const contracts: readonly Contract[] = [button, card, field, input, select, combobox, dateRange, checkbox, radio, toggle, fileUpload, editor, badge, alert, toast, progress, spinner, skeleton, emptyState, dialog, sheet, dropdown, popover, tooltip, accordion, tabs, appShell, authShell, navbar, sidebar, breadcrumb, pagination, stepper, avatar, table, stat, timeline, icon, promptInput, scrollArea, scrollFade, separator, container, stack, cluster, grid, section, heading, text, prose, link, code, codeBlock, kbd, eyebrow, checkList];
 
 /** Every block contract: sections composed from elements, with layouts (spec 035 decision 18). */
 export const blocks: readonly Contract[] = [hero, features, steps, cta, faq, footer, split, comparison];

@@ -18,6 +18,9 @@ for (const [entry, output, format] of [
   ["copy", "ca-copy.js", "esm"],
   ["date-range", "ca-date-range.js", "esm"],
   ["editor", "ca-editor.js", "esm"],
+  ["scroll-area", "ca-scroll-area.js", "esm"],
+  ["sidebar-glide", "ca-sidebar-glide.js", "esm"],
+  ["navbar-glide", "ca-navbar-glide.js", "esm"],
   // A classic script, so it can run render-blocking in <head> before first paint.
   ["appearance", "ca-appearance.js", "iife"],
 ] as const) {

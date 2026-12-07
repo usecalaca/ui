@@ -31,6 +31,9 @@ export const CALACA_TOKENS = [
   "--ca-status-warning",
   "--ca-status-error",
   "--ca-status-info",
+  // Neutral states: inert (paused/unknown) and receding (done/archived)
+  "--ca-status-neutral",
+  "--ca-status-done",
   // Overlays such as dialog backdrops
   "--ca-overlay",
   // Shape

@@ -85,11 +85,11 @@ export const calaca = defineSkin(
 
     "ca-navbar": "border-b-2 border-input",
     "ca-navbar__brand": "text-xl font-black tracking-[-0.04em]",
-    "ca-navbar__menu": "rounded-xl border-2 border-input shadow-[4px_4px_0_0_var(--color-foreground)] ca-navbar-wide:border-0 ca-navbar-wide:shadow-none",
+    "ca-navbar__menu": "rounded-xl border-2 border-input shadow-[4px_4px_0_0_var(--color-foreground)]",
     "ca-navbar__link": "rounded-full border-[1.5px] border-transparent font-bold interact:border-input interact:bg-transparent aria-[current=page]:border-input aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground",
     "ca-navbar__toggle": "rounded-xl border-2 border-input",
     "ca-sidebar__heading": "border-b-2 border-input pb-2 font-mono text-[0.7rem] font-bold tracking-[0.12em] uppercase",
-    "ca-sidebar__subheading": "flex items-center gap-1.5 font-mono text-[0.7rem] font-bold tracking-[0.12em] uppercase text-foreground before:size-1.5 before:shrink-0 before:rounded-full before:bg-primary before:content-['']",
+    "ca-sidebar__subheading": "flex items-center gap-1.5 ca-collapsed:hidden font-mono text-[0.7rem] font-bold tracking-[0.12em] uppercase text-foreground before:size-1.5 before:shrink-0 before:rounded-full before:bg-primary before:content-['']",
     "ca-sidebar__link": "aria-[current=page]:font-extrabold",
 
     "ca-stat__label": "font-mono text-[0.7rem] font-semibold tracking-[0.12em] uppercase",

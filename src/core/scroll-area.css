@@ -1,14 +1,17 @@
 /*
- * Scroll area structure: a viewport that scrolls, optional custom scrollbars
- * and a corner where axes meet. The scrollbar stays a real interactive part;
- * hit area and focus ring live here so any skin keeps them.
+ * Scroll area structure: a viewport that scrolls natively (native bar
+ * hidden), with custom scrollbars `dist/ca-scroll-area.js` renders per
+ * overflowing axis and a corner where they meet. Placement is part of the
+ * contract; the script owns thumb size, offset and the data-* state.
  */
 @utility ca-scroll-area {
   @apply relative size-full min-h-0 overflow-hidden;
+  /* Defaults keep the --fade masks valid before the script measures. */
+  @apply [--scroll-area-overflow-x-start:0px] [--scroll-area-overflow-x-end:0px] [--scroll-area-overflow-y-start:0px] [--scroll-area-overflow-y-end:0px];
 }
 
 @utility ca-scroll-area__viewport {
-  @apply h-full rounded-[inherit] outline-none;
+  @apply h-full overflow-auto rounded-[inherit] outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
   @apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring;
 }
 
@@ -18,7 +21,9 @@
 
 @utility ca-scroll-area__scrollbar {
   @apply m-1 flex touch-none select-none;
-  @apply data-[orientation=horizontal]:flex-col;
+  /* The margin box keeps the bar a hairline inside the edge. */
+  @apply data-[orientation=vertical]:absolute data-[orientation=vertical]:inset-y-0 data-[orientation=vertical]:end-0;
+  @apply data-[orientation=horizontal]:absolute data-[orientation=horizontal]:inset-x-0 data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:flex-col;
   /* The thin bar keeps a wider hit strip around it. */
   @apply pointer-coarse:m-0.5;
 }
@@ -28,5 +33,5 @@
 }
 
 @utility ca-scroll-area__corner {
-  @apply block;
+  @apply absolute end-0 bottom-0 block;
 }

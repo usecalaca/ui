@@ -7,3 +7,4 @@
 export { base } from "../skins/base.ts";
 export { bare, defineSkin, type Skin, type SkinInput, type SkinTokens, type TokenValues } from "./skin.ts";
 export { CALACA_TOKENS, type CalacaToken } from "./tokens.ts";
+export { fluid, fluidTypescale } from "./typescale.ts";

@@ -41,6 +41,16 @@ export function rules(layer: string, className: string): string {
 
 /** Real CSS properties (not custom properties) a single class declares, across all its states. */
 export async function declaredProperties(css: string, className: string): Promise<Set<string>> {
+  const key = `${className}\n${css}`;
+  const known = declared.get(key) ?? compileDeclared(css, className);
+  declared.set(key, known);
+  return new Set(await known);
+}
+
+/** One compile per stylesheet and class: the tests ask for the same pairs many times. */
+const declared = new Map<string, Promise<Set<string>>>();
+
+async function compileDeclared(css: string, className: string): Promise<Set<string>> {
   const layer = utilitiesLayer(await build(css, [className]));
   return new Set([...layer.matchAll(/^[ \t]*([a-z][a-z-]*):[ \t][^{;\n]*;$/gm)].map((match) => match[1] as string));
 }

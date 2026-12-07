@@ -5,3 +5,13 @@
 @utility ca-icon {
   @apply inline-block shrink-0 align-[-0.125em];
 }
+
+/*
+ * Skin variants: an element tagged data-icon-skin="<name>" is one skin's
+ * drawing of an icon. The core hides every variant; the generated skin CSS
+ * (skinCss/skinSetCss) shows only the one the nearest data-skin region owns.
+ * Works on any element — ca-icon sizes it when the variant is an inline svg.
+ */
+[data-icon-skin] {
+  display: none;
+}

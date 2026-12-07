@@ -343,8 +343,8 @@
 }
 
 @utility ca-button--danger {
-  @apply skin-base:[--ca-pigment:var(--color-destructive)] skin-base:[--ca-pigment-ink:white] skin-base:[--ca-pigment-edge:var(--color-destructive)] skin-base:[--ca-pigment-hover:color-mix(in_oklab,var(--color-destructive)_90%,transparent)] skin-base:[--ca-pigment-edge-hover:var(--color-destructive)];
-  @apply skin-calaca:[--ca-pigment:var(--color-destructive)] skin-calaca:[--ca-pigment-ink:white] skin-calaca:[--ca-pigment-edge:var(--color-destructive)] skin-calaca:[--ca-pigment-hover:color-mix(in_oklab,var(--color-destructive)_90%,transparent)] skin-calaca:[--ca-pigment-edge-hover:var(--color-destructive)];
+  @apply skin-base:[--ca-pigment:var(--color-destructive)] skin-base:[--ca-pigment-ink:var(--color-background)] skin-base:[--ca-pigment-edge:var(--color-destructive)] skin-base:[--ca-pigment-hover:color-mix(in_oklab,var(--color-destructive)_90%,transparent)] skin-base:[--ca-pigment-edge-hover:var(--color-destructive)];
+  @apply skin-calaca:[--ca-pigment:var(--color-destructive)] skin-calaca:[--ca-pigment-ink:var(--color-background)] skin-calaca:[--ca-pigment-edge:var(--color-destructive)] skin-calaca:[--ca-pigment-hover:color-mix(in_oklab,var(--color-destructive)_90%,transparent)] skin-calaca:[--ca-pigment-edge-hover:var(--color-destructive)];
 }
 
 @utility ca-button--xs {
@@ -823,9 +823,9 @@
 }
 
 @utility ca-table {
-  @apply skin-base:rounded-lg skin-base:border skin-base:border-border skin-base:text-sm skin-base:text-foreground;
+  @apply skin-base:rounded-lg skin-base:border skin-base:border-border skin-base:text-sm skin-base:text-foreground skin-base:tabular-nums;
   @apply skin-base:[:where(&)_th]:bg-muted skin-base:[:where(&)_th]:px-3 skin-base:[:where(&)_th]:py-2 skin-base:[:where(&)_th]:font-medium skin-base:[:where(&)_th]:text-muted-foreground skin-base:[:where(&)_td]:border-t skin-base:[:where(&)_td]:border-border skin-base:[:where(&)_td]:px-3 skin-base:[:where(&)_td]:py-2.5;
-  @apply skin-calaca:rounded-lg skin-calaca:border skin-calaca:border-border skin-calaca:text-sm skin-calaca:text-foreground;
+  @apply skin-calaca:rounded-lg skin-calaca:border skin-calaca:border-border skin-calaca:text-sm skin-calaca:text-foreground skin-calaca:tabular-nums;
   @apply skin-calaca:[:where(&)_th]:bg-muted skin-calaca:[:where(&)_th]:px-3 skin-calaca:[:where(&)_th]:py-2 skin-calaca:[:where(&)_th]:font-medium skin-calaca:[:where(&)_th]:text-muted-foreground skin-calaca:[:where(&)_td]:border-t skin-calaca:[:where(&)_td]:border-border skin-calaca:[:where(&)_td]:px-3 skin-calaca:[:where(&)_td]:py-2.5;
   @apply skin-calaca:rounded-card skin-calaca:border-2 skin-calaca:border-input skin-calaca:[:where(&)_th]:font-mono skin-calaca:[:where(&)_th]:text-[0.7rem] skin-calaca:[:where(&)_th]:font-semibold skin-calaca:[:where(&)_th]:tracking-[0.12em] skin-calaca:[:where(&)_th]:uppercase;
 }
@@ -928,13 +928,13 @@
 }
 
 @utility ca-app-shell__header {
-  @apply skin-base:gap-2 skin-base:border-b skin-base:border-border skin-base:bg-background skin-base:px-4 skin-base:py-2;
-  @apply skin-calaca:gap-2 skin-calaca:border-b skin-calaca:border-border skin-calaca:bg-background skin-calaca:px-4 skin-calaca:py-2;
+  @apply skin-base:gap-2 skin-base:border-b skin-base:border-border skin-base:px-4 skin-base:py-2;
+  @apply skin-calaca:gap-2 skin-calaca:border-b skin-calaca:border-border skin-calaca:px-4 skin-calaca:py-2;
 }
 
 @utility ca-app-shell__nav {
-  @apply skin-base:bg-muted skin-base:p-3 skin-base:shadow-xl skin-base:backdrop:bg-foreground/25 skin-base:ca-app-shell-wide:shadow-none;
-  @apply skin-calaca:bg-muted skin-calaca:p-3 skin-calaca:shadow-xl skin-calaca:backdrop:bg-foreground/25 skin-calaca:ca-app-shell-wide:shadow-none;
+  @apply skin-base:bg-muted skin-base:p-3 skin-base:[box-shadow:var(--ca-shadow-lg)] skin-base:ca-app-shell-wide:[box-shadow:none];
+  @apply skin-calaca:bg-muted skin-calaca:p-3 skin-calaca:[box-shadow:var(--ca-shadow-lg)] skin-calaca:ca-app-shell-wide:[box-shadow:none];
 }
 
 @utility ca-app-shell__main {
@@ -943,8 +943,8 @@
 }
 
 @utility ca-app-shell__toggle {
-  @apply skin-base:size-9 skin-base:rounded-lg skin-base:border-0 skin-base:bg-transparent skin-base:text-foreground skin-base:interact:bg-muted;
-  @apply skin-calaca:size-9 skin-calaca:rounded-lg skin-calaca:border-0 skin-calaca:bg-transparent skin-calaca:text-foreground skin-calaca:interact:bg-muted;
+  @apply skin-base:size-9 skin-base:rounded-lg skin-base:border-0 skin-base:bg-transparent skin-base:interact:bg-muted;
+  @apply skin-calaca:size-9 skin-calaca:rounded-lg skin-calaca:border-0 skin-calaca:bg-transparent skin-calaca:interact:bg-muted;
 }
 
 @utility ca-navbar {
@@ -964,7 +964,7 @@
   @apply skin-base:ca-navbar-wide:gap-1 skin-base:ca-navbar-wide:rounded-none skin-base:ca-navbar-wide:border-0 skin-base:ca-navbar-wide:bg-transparent skin-base:ca-navbar-wide:p-0 skin-base:ca-navbar-wide:shadow-none;
   @apply skin-calaca:gap-0.5 skin-calaca:rounded-lg skin-calaca:border skin-calaca:border-border skin-calaca:bg-background skin-calaca:p-1 skin-calaca:text-foreground skin-calaca:shadow-lg;
   @apply skin-calaca:ca-navbar-wide:gap-1 skin-calaca:ca-navbar-wide:rounded-none skin-calaca:ca-navbar-wide:border-0 skin-calaca:ca-navbar-wide:bg-transparent skin-calaca:ca-navbar-wide:p-0 skin-calaca:ca-navbar-wide:shadow-none;
-  @apply skin-calaca:rounded-xl skin-calaca:border-2 skin-calaca:border-input skin-calaca:shadow-[4px_4px_0_0_var(--color-foreground)] skin-calaca:ca-navbar-wide:border-0 skin-calaca:ca-navbar-wide:shadow-none;
+  @apply skin-calaca:rounded-xl skin-calaca:border-2 skin-calaca:border-input skin-calaca:shadow-[4px_4px_0_0_var(--color-foreground)];
 }
 
 @utility ca-navbar__link {
@@ -979,9 +979,64 @@
 }
 
 @utility ca-navbar__toggle {
-  @apply skin-base:size-9 skin-base:rounded-lg skin-base:border-0 skin-base:bg-transparent skin-base:text-foreground skin-base:interact:bg-muted;
-  @apply skin-calaca:size-9 skin-calaca:rounded-lg skin-calaca:border-0 skin-calaca:bg-transparent skin-calaca:text-foreground skin-calaca:interact:bg-muted;
+  @apply skin-base:size-9 skin-base:rounded-lg skin-base:border-0 skin-base:bg-transparent skin-base:interact:bg-muted;
+  @apply skin-calaca:size-9 skin-calaca:rounded-lg skin-calaca:border-0 skin-calaca:bg-transparent skin-calaca:interact:bg-muted;
   @apply skin-calaca:rounded-xl skin-calaca:border-2 skin-calaca:border-input;
+}
+
+@utility ca-navbar__glide {
+  @apply skin-base:rounded-md skin-base:bg-muted;
+  @apply skin-calaca:rounded-md skin-calaca:bg-muted;
+}
+
+@utility ca-navbar__logo-light {
+  @apply skin-base:shrink-0;
+  @apply skin-calaca:shrink-0;
+}
+
+@utility ca-navbar__logo-dark {
+  @apply skin-base:shrink-0;
+  @apply skin-calaca:shrink-0;
+}
+
+@utility ca-auth-shell {
+  @apply skin-base:bg-background skin-base:text-foreground;
+  @apply skin-calaca:bg-background skin-calaca:text-foreground;
+}
+
+@utility ca-auth-shell__panel {
+  @apply skin-base:flex-col skin-base:justify-between skin-base:border-e skin-base:border-border skin-base:bg-muted/50 skin-base:p-12;
+  @apply skin-calaca:flex-col skin-calaca:justify-between skin-calaca:border-e skin-calaca:border-border skin-calaca:bg-muted/50 skin-calaca:p-12;
+}
+
+@utility ca-auth-shell__main {
+  @apply skin-base:px-4 skin-base:py-8 skin-base:sm:px-6;
+  @apply skin-calaca:px-4 skin-calaca:py-8 skin-calaca:sm:px-6;
+}
+
+@utility ca-auth-shell__card {
+  @apply skin-base:max-w-md skin-base:rounded-card skin-base:border skin-base:border-border skin-base:bg-background skin-base:p-6 skin-base:shadow-xs skin-base:sm:p-8;
+  @apply skin-calaca:max-w-md skin-calaca:rounded-card skin-calaca:border skin-calaca:border-border skin-calaca:bg-background skin-calaca:p-6 skin-calaca:shadow-xs skin-calaca:sm:p-8;
+}
+
+@utility ca-auth-shell__brand {
+  @apply skin-base:mb-6 skin-base:gap-2.5 skin-base:[&_:is(img,svg)]:size-8;
+  @apply skin-calaca:mb-6 skin-calaca:gap-2.5 skin-calaca:[&_:is(img,svg)]:size-8;
+}
+
+@utility ca-auth-shell__title {
+  @apply skin-base:text-2xl skin-base:font-semibold skin-base:tracking-tight skin-base:text-foreground skin-base:sm:text-3xl;
+  @apply skin-calaca:text-2xl skin-calaca:font-semibold skin-calaca:tracking-tight skin-calaca:text-foreground skin-calaca:sm:text-3xl;
+}
+
+@utility ca-auth-shell__description {
+  @apply skin-base:mt-2 skin-base:text-sm skin-base:text-muted-foreground;
+  @apply skin-calaca:mt-2 skin-calaca:text-sm skin-calaca:text-muted-foreground;
+}
+
+@utility ca-auth-shell__footer {
+  @apply skin-base:mt-6 skin-base:justify-center skin-base:gap-4 skin-base:text-sm skin-base:text-muted-foreground;
+  @apply skin-calaca:mt-6 skin-calaca:justify-center skin-calaca:gap-4 skin-calaca:text-sm skin-calaca:text-muted-foreground;
 }
 
 @utility ca-sidebar {
@@ -989,21 +1044,41 @@
   @apply skin-calaca:gap-6 skin-calaca:text-sm;
 }
 
+@utility ca-sidebar__brand {
+  @apply skin-base:gap-2 skin-base:rounded-md skin-base:px-3 skin-base:py-2 skin-base:font-semibold skin-base:text-foreground skin-base:interact:bg-muted skin-base:ca-collapsed:gap-0;
+  @apply skin-calaca:gap-2 skin-calaca:rounded-md skin-calaca:px-3 skin-calaca:py-2 skin-calaca:font-semibold skin-calaca:text-foreground skin-calaca:interact:bg-muted skin-calaca:ca-collapsed:gap-0;
+}
+
+@utility ca-sidebar__brand-mark {
+  @apply skin-base:[&>svg]:size-5;
+  @apply skin-calaca:[&>svg]:size-5;
+}
+
+@utility ca-sidebar__brand-name {
+  @apply skin-base:tracking-tight skin-base:motion-safe:transition-[max-inline-size,opacity] skin-base:motion-safe:duration-200;
+  @apply skin-calaca:tracking-tight skin-calaca:motion-safe:transition-[max-inline-size,opacity] skin-calaca:motion-safe:duration-200;
+}
+
 @utility ca-sidebar__group {
   @apply skin-base:gap-1;
   @apply skin-calaca:gap-1;
 }
 
+@utility ca-sidebar__group-label {
+  @apply skin-base:gap-2 skin-base:rounded-md skin-base:px-3 skin-base:py-2 skin-base:font-medium skin-base:text-muted-foreground skin-base:interact:bg-muted skin-base:interact:text-foreground skin-base:ca-collapsed:gap-0 skin-base:[&::after]:motion-safe:transition-[rotate] skin-base:[&::after]:motion-safe:duration-150;
+  @apply skin-calaca:gap-2 skin-calaca:rounded-md skin-calaca:px-3 skin-calaca:py-2 skin-calaca:font-medium skin-calaca:text-muted-foreground skin-calaca:interact:bg-muted skin-calaca:interact:text-foreground skin-calaca:ca-collapsed:gap-0 skin-calaca:[&::after]:motion-safe:transition-[rotate] skin-calaca:[&::after]:motion-safe:duration-150;
+}
+
 @utility ca-sidebar__heading {
-  @apply skin-base:px-3 skin-base:pb-1 skin-base:text-xs skin-base:font-semibold skin-base:uppercase skin-base:tracking-wider skin-base:text-foreground;
-  @apply skin-calaca:px-3 skin-calaca:pb-1 skin-calaca:text-xs skin-calaca:font-semibold skin-calaca:uppercase skin-calaca:tracking-wider skin-calaca:text-foreground;
+  @apply skin-base:px-3 skin-base:pb-1 skin-base:text-xs skin-base:font-semibold skin-base:uppercase skin-base:tracking-wider skin-base:text-foreground skin-base:ca-collapsed:hidden;
+  @apply skin-calaca:px-3 skin-calaca:pb-1 skin-calaca:text-xs skin-calaca:font-semibold skin-calaca:uppercase skin-calaca:tracking-wider skin-calaca:text-foreground skin-calaca:ca-collapsed:hidden;
   @apply skin-calaca:border-b-2 skin-calaca:border-input skin-calaca:pb-2 skin-calaca:font-mono skin-calaca:text-[0.7rem] skin-calaca:font-bold skin-calaca:tracking-[0.12em] skin-calaca:uppercase;
 }
 
 @utility ca-sidebar__subheading {
-  @apply skin-base:px-3 skin-base:pt-4 skin-base:pb-1 skin-base:text-xs skin-base:font-medium skin-base:uppercase skin-base:tracking-wide skin-base:text-muted-foreground;
-  @apply skin-calaca:px-3 skin-calaca:pt-4 skin-calaca:pb-1 skin-calaca:text-xs skin-calaca:font-medium skin-calaca:uppercase skin-calaca:tracking-wide skin-calaca:text-muted-foreground;
-  @apply skin-calaca:flex skin-calaca:items-center skin-calaca:gap-1.5 skin-calaca:font-mono skin-calaca:text-[0.7rem] skin-calaca:font-bold skin-calaca:tracking-[0.12em] skin-calaca:uppercase skin-calaca:text-foreground skin-calaca:before:size-1.5 skin-calaca:before:shrink-0 skin-calaca:before:rounded-full skin-calaca:before:bg-primary skin-calaca:before:content-[''];
+  @apply skin-base:px-3 skin-base:pt-4 skin-base:pb-1 skin-base:text-xs skin-base:font-medium skin-base:uppercase skin-base:tracking-wide skin-base:text-muted-foreground skin-base:ca-collapsed:hidden;
+  @apply skin-calaca:px-3 skin-calaca:pt-4 skin-calaca:pb-1 skin-calaca:text-xs skin-calaca:font-medium skin-calaca:uppercase skin-calaca:tracking-wide skin-calaca:text-muted-foreground skin-calaca:ca-collapsed:hidden;
+  @apply skin-calaca:flex skin-calaca:items-center skin-calaca:gap-1.5 skin-calaca:ca-collapsed:hidden skin-calaca:font-mono skin-calaca:text-[0.7rem] skin-calaca:font-bold skin-calaca:tracking-[0.12em] skin-calaca:uppercase skin-calaca:text-foreground skin-calaca:before:size-1.5 skin-calaca:before:shrink-0 skin-calaca:before:rounded-full skin-calaca:before:bg-primary skin-calaca:before:content-[''];
 }
 
 @utility ca-sidebar__list {
@@ -1012,9 +1087,36 @@
 }
 
 @utility ca-sidebar__link {
-  @apply skin-base:rounded-md skin-base:px-3 skin-base:py-2 skin-base:text-muted-foreground skin-base:interact:bg-muted skin-base:interact:text-foreground skin-base:aria-[current=page]:bg-muted skin-base:aria-[current=page]:font-semibold skin-base:aria-[current=page]:text-foreground;
-  @apply skin-calaca:rounded-md skin-calaca:px-3 skin-calaca:py-2 skin-calaca:text-muted-foreground skin-calaca:interact:bg-muted skin-calaca:interact:text-foreground skin-calaca:aria-[current=page]:bg-muted skin-calaca:aria-[current=page]:font-semibold skin-calaca:aria-[current=page]:text-foreground;
+  @apply skin-base:gap-2 skin-base:rounded-md skin-base:px-3 skin-base:py-2 skin-base:text-muted-foreground skin-base:interact:bg-muted skin-base:interact:text-foreground skin-base:aria-[current=page]:bg-muted skin-base:aria-[current=page]:font-semibold skin-base:aria-[current=page]:text-foreground skin-base:ca-collapsed:gap-0;
+  @apply skin-calaca:gap-2 skin-calaca:rounded-md skin-calaca:px-3 skin-calaca:py-2 skin-calaca:text-muted-foreground skin-calaca:interact:bg-muted skin-calaca:interact:text-foreground skin-calaca:aria-[current=page]:bg-muted skin-calaca:aria-[current=page]:font-semibold skin-calaca:aria-[current=page]:text-foreground skin-calaca:ca-collapsed:gap-0;
   @apply skin-calaca:aria-[current=page]:font-extrabold;
+}
+
+@utility ca-sidebar__glide {
+  @apply skin-base:rounded-md skin-base:bg-muted;
+  @apply skin-calaca:rounded-md skin-calaca:bg-muted;
+}
+
+@utility ca-sidebar__icon {
+  @apply skin-base:[&>svg]:size-4;
+  @apply skin-calaca:[&>svg]:size-4;
+}
+
+@utility ca-sidebar__label {
+  @apply skin-base:text-ellipsis skin-base:motion-safe:transition-[max-inline-size,opacity] skin-base:motion-safe:duration-200;
+  @apply skin-calaca:text-ellipsis skin-calaca:motion-safe:transition-[max-inline-size,opacity] skin-calaca:motion-safe:duration-200;
+}
+
+@utility ca-sidebar__state {
+  @apply skin-base:gap-1 skin-base:motion-safe:transition-[max-inline-size,opacity] skin-base:motion-safe:duration-200;
+  @apply skin-calaca:gap-1 skin-calaca:motion-safe:transition-[max-inline-size,opacity] skin-calaca:motion-safe:duration-200;
+}
+
+@utility ca-sidebar__flyout {
+  @apply skin-base:rounded-md skin-base:bg-surface-inverse skin-base:px-2.5 skin-base:py-1.5 skin-base:text-xs skin-base:font-medium skin-base:text-on-inverse skin-base:shadow-md;
+  @apply skin-base:motion-safe:transition-[opacity,scale] skin-base:motion-safe:duration-150 skin-base:data-ending-style:opacity-0 skin-base:data-ending-style:scale-98 skin-base:data-starting-style:opacity-0 skin-base:data-starting-style:scale-98;
+  @apply skin-calaca:rounded-md skin-calaca:bg-surface-inverse skin-calaca:px-2.5 skin-calaca:py-1.5 skin-calaca:text-xs skin-calaca:font-medium skin-calaca:text-on-inverse skin-calaca:shadow-md;
+  @apply skin-calaca:motion-safe:transition-[opacity,scale] skin-calaca:motion-safe:duration-150 skin-calaca:data-ending-style:opacity-0 skin-calaca:data-ending-style:scale-98 skin-calaca:data-starting-style:opacity-0 skin-calaca:data-starting-style:scale-98;
 }
 
 @utility ca-stat {
@@ -1193,8 +1295,45 @@
 }
 
 @utility ca-scroll-area--gutter {
-  @apply skin-base:[scrollbar-gutter:stable_both_edges] skin-base:[&>.ca-scroll-area__viewport]:data-has-overflow-y:pe-2.5 skin-base:[&>.ca-scroll-area__viewport]:data-has-overflow-x:pb-2.5;
-  @apply skin-calaca:[scrollbar-gutter:stable_both_edges] skin-calaca:[&>.ca-scroll-area__viewport]:data-has-overflow-y:pe-2.5 skin-calaca:[&>.ca-scroll-area__viewport]:data-has-overflow-x:pb-2.5;
+  @apply skin-base:pe-0 skin-base:pb-0 skin-base:data-has-overflow-y:pe-2.5 skin-base:data-has-overflow-x:pb-2.5;
+  @apply skin-calaca:pe-0 skin-calaca:pb-0 skin-calaca:data-has-overflow-y:pe-2.5 skin-calaca:data-has-overflow-x:pb-2.5;
+}
+
+@utility ca-scroll-fade {
+  @apply skin-base:[--ca-scroll-fade-size:1.5rem];
+  @apply skin-base:[--ca-scroll-fade-travel:var(--ca-scroll-fade-size)];
+  @apply skin-calaca:[--ca-scroll-fade-size:1.5rem];
+  @apply skin-calaca:[--ca-scroll-fade-travel:var(--ca-scroll-fade-size)];
+}
+
+@utility ca-scroll-fade--y {
+  @apply skin-base:[--ca-sf-select-is:0] skin-base:[--ca-sf-select-ie:0];
+  @apply skin-calaca:[--ca-sf-select-is:0] skin-calaca:[--ca-sf-select-ie:0];
+}
+
+@utility ca-scroll-fade--x {
+  @apply skin-base:[--ca-sf-select-bs:0] skin-base:[--ca-sf-select-be:0];
+  @apply skin-calaca:[--ca-sf-select-bs:0] skin-calaca:[--ca-sf-select-be:0];
+}
+
+@utility ca-scroll-fade--cue {
+  @apply skin-base:[--ca-scroll-fade-cue-ink:var(--ca-text-secondary)];
+  @apply skin-calaca:[--ca-scroll-fade-cue-ink:var(--ca-text-secondary)];
+}
+
+@utility ca-scroll-fade--sm {
+  @apply skin-base:[--ca-scroll-fade-size:1rem];
+  @apply skin-calaca:[--ca-scroll-fade-size:1rem];
+}
+
+@utility ca-scroll-fade--md {
+  @apply skin-base:[--ca-scroll-fade-size:1.5rem];
+  @apply skin-calaca:[--ca-scroll-fade-size:1.5rem];
+}
+
+@utility ca-scroll-fade--lg {
+  @apply skin-base:[--ca-scroll-fade-size:3rem];
+  @apply skin-calaca:[--ca-scroll-fade-size:3rem];
 }
 
 @utility ca-separator {
@@ -1382,7 +1521,9 @@
 
 @utility ca-prose {
   @apply skin-base:text-lg skin-base:leading-relaxed skin-base:text-foreground skin-base:[:where(&)>*]:my-0 skin-base:[:where(&)>*+*]:mt-6;
-  @apply skin-base:[:where(&)_:is(h2,h3,h4)]:font-display skin-base:[:where(&)_:is(h2,h3,h4)]:leading-tight skin-base:[:where(&)_:is(h2,h3,h4)]:font-semibold skin-base:[:where(&)_:is(h2,h3,h4)]:text-balance skin-base:[:where(&)>:is(h2,h3,h4)]:mt-8 skin-base:[:where(&)_h2]:text-3xl skin-base:[:where(&)_h3]:text-2xl skin-base:[:where(&)_h4]:text-xl;
+  @apply skin-base:[:where(&)_:is(h2,h3,h4)]:font-display skin-base:[:where(&)_:is(h2,h3,h4)]:leading-tight skin-base:[:where(&)_:is(h2,h3,h4)]:font-semibold skin-base:[:where(&)_:is(h2,h3,h4)]:text-balance skin-base:[:where(&)>:is(h2,h3,h4)]:mt-8 skin-base:[:where(&)>:is(h2,h3)+:is(h3,h4)]:mt-2 skin-base:[:where(&)_h2]:text-3xl skin-base:[:where(&)_h3]:text-2xl skin-base:[:where(&)_h4]:text-xl;
+  @apply skin-base:[:where(&)_p]:text-pretty;
+  @apply skin-base:[:where(&)_table]:tabular-nums;
   @apply skin-base:[:where(&)_:is(ul,ol)]:ps-6 skin-base:[:where(&)_ul]:list-disc skin-base:[:where(&)_ol]:list-decimal skin-base:[:where(&)_li+li]:mt-1;
   @apply skin-base:[:where(&)_a]:text-foreground skin-base:[:where(&)_a]:underline skin-base:[:where(&)_a]:underline-offset-4;
   @apply skin-base:[:where(&)_code]:rounded-sm skin-base:[:where(&)_code]:bg-muted skin-base:[:where(&)_code]:px-1 skin-base:[:where(&)_code]:font-mono skin-base:[:where(&)_code]:text-[0.875em];
@@ -1392,7 +1533,9 @@
   @apply skin-base:[:where(&)>:is(pre,figure)]:mt-6 skin-base:[:where(&)>:is(pre,figure)+*]:mt-6 skin-base:[:where(&)>*:has(+:is(pre,figure))]:mb-6;
   @apply skin-base:[&>:is(pre,figure):has(+:is(pre,figure))]:mb-6;
   @apply skin-calaca:text-lg skin-calaca:leading-relaxed skin-calaca:text-foreground skin-calaca:[:where(&)>*]:my-0 skin-calaca:[:where(&)>*+*]:mt-6;
-  @apply skin-calaca:[:where(&)_:is(h2,h3,h4)]:font-display skin-calaca:[:where(&)_:is(h2,h3,h4)]:leading-tight skin-calaca:[:where(&)_:is(h2,h3,h4)]:font-semibold skin-calaca:[:where(&)_:is(h2,h3,h4)]:text-balance skin-calaca:[:where(&)>:is(h2,h3,h4)]:mt-8 skin-calaca:[:where(&)_h2]:text-3xl skin-calaca:[:where(&)_h3]:text-2xl skin-calaca:[:where(&)_h4]:text-xl;
+  @apply skin-calaca:[:where(&)_:is(h2,h3,h4)]:font-display skin-calaca:[:where(&)_:is(h2,h3,h4)]:leading-tight skin-calaca:[:where(&)_:is(h2,h3,h4)]:font-semibold skin-calaca:[:where(&)_:is(h2,h3,h4)]:text-balance skin-calaca:[:where(&)>:is(h2,h3,h4)]:mt-8 skin-calaca:[:where(&)>:is(h2,h3)+:is(h3,h4)]:mt-2 skin-calaca:[:where(&)_h2]:text-3xl skin-calaca:[:where(&)_h3]:text-2xl skin-calaca:[:where(&)_h4]:text-xl;
+  @apply skin-calaca:[:where(&)_p]:text-pretty;
+  @apply skin-calaca:[:where(&)_table]:tabular-nums;
   @apply skin-calaca:[:where(&)_:is(ul,ol)]:ps-6 skin-calaca:[:where(&)_ul]:list-disc skin-calaca:[:where(&)_ol]:list-decimal skin-calaca:[:where(&)_li+li]:mt-1;
   @apply skin-calaca:[:where(&)_a]:text-foreground skin-calaca:[:where(&)_a]:underline skin-calaca:[:where(&)_a]:underline-offset-4;
   @apply skin-calaca:[:where(&)_code]:rounded-sm skin-calaca:[:where(&)_code]:bg-muted skin-calaca:[:where(&)_code]:px-1 skin-calaca:[:where(&)_code]:font-mono skin-calaca:[:where(&)_code]:text-[0.875em];
@@ -1969,4 +2112,16 @@
 @utility ca-hero__media {
   @apply skin-base:[&>img]:rounded-card skin-base:[&>video]:rounded-card;
   @apply skin-calaca:[&>img]:rounded-card skin-calaca:[&>video]:rounded-card;
+}
+
+[data-icon-skin="bare"]:where(:is(:where([data-skin="bare"], [data-skin="bare"] *):not(:where([data-skin="bare"] [data-skin]:not([data-skin="bare"]), [data-skin="bare"] [data-skin]:not([data-skin="bare"]) *)), :not(:where([data-skin], [data-skin] *)))) {
+  display: inline-block;
+}
+
+[data-icon-skin="base"]:where(:where([data-skin="base"], [data-skin="base"] *):not(:where([data-skin="base"] [data-skin]:not([data-skin="base"]), [data-skin="base"] [data-skin]:not([data-skin="base"]) *))) {
+  display: inline-block;
+}
+
+[data-icon-skin="calaca"]:where(:where([data-skin="calaca"], [data-skin="calaca"] *):not(:where([data-skin="calaca"] [data-skin]:not([data-skin="calaca"]), [data-skin="calaca"] [data-skin]:not([data-skin="calaca"]) *))) {
+  display: inline-block;
 }

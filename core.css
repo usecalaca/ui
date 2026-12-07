@@ -32,6 +32,7 @@
 @import "./src/core/tooltip.css";
 @import "./src/core/popover.css";
 @import "./src/core/app-shell.css";
+@import "./src/core/auth-shell.css";
 @import "./src/core/navbar.css";
 @import "./src/core/sidebar.css";
 @import "./src/core/stat.css";
@@ -66,5 +67,6 @@
 @import "./src/core/comparison.css";
 @import "./src/core/check-list.css";
 @import "./src/core/scroll-area.css";
+@import "./src/core/scroll-fade.css";
 @import "./src/core/icon.css";
 @import "./src/core/prompt-input.css";

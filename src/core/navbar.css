@@ -27,7 +27,7 @@
 
 /* Links are at least 44px tall to touch, whatever padding a skin picks. */
 @utility ca-navbar__link {
-  @apply box-border inline-flex items-center whitespace-nowrap;
+  @apply relative z-10 box-border inline-flex items-center whitespace-nowrap;
   @apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring;
   @apply pointer-coarse:[min-block-size:2.75rem];
 }
@@ -46,10 +46,108 @@
 }
 
 /*
+ * Hover glide (src/behavior/navbar-glide.ts): one shared highlight that
+ * slides to the link under the pointer or keyboard focus. The behavior
+ * positions it, copies the link's radius, and marks the navbar
+ * data-ca-glide.
+ */
+@utility ca-navbar__glide {
+  @apply pointer-events-none absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 150ms;
+
+  &[data-visible] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      translate 300ms var(--ease-emphasis),
+      inline-size 300ms var(--ease-emphasis),
+      block-size 300ms var(--ease-emphasis),
+      opacity 150ms;
+  }
+}
+
+/*
+ * Dual-surface logos: light logo shows over photo/inverse backgrounds,
+ * dark logo shows when scrolled or on light canvas.
+ */
+@utility ca-navbar__logo-light {
+  @apply block h-full w-auto transition-opacity duration-300;
+}
+
+.ca-navbar[data-scrolled="true"] .ca-navbar__logo-light,
+.ca-navbar:not([data-surface="photo"]):not([data-surface="inverse"]) .ca-navbar__logo-light {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@utility ca-navbar__logo-dark {
+  @apply block h-full w-auto transition-opacity duration-300;
+}
+
+.ca-navbar:is([data-surface="photo"], [data-surface="inverse"]):not([data-scrolled="true"]) .ca-navbar__logo-dark {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* While the behavior's data-ca-glide flag is set (hover-capable devices
+ * only), the shared highlight is the fill — a link's own hover fill would
+ * paint twice. Unlayered so it beats skin interact: fills; text-color
+ * hovers and the aria-current fill stay. */
+.ca-navbar[data-ca-glide] .ca-navbar__link:is(:hover, :focus-visible) {
+  background-color: transparent;
+}
+
+/*
+ * Surface awareness: when marked [data-surface="photo"] or [data-surface="inverse"]
+ * on a photo hero or dark surface before scrolling, text and toggles adapt to on-inverse contrast.
+ */
+.ca-navbar:is([data-surface="photo"], [data-surface="inverse"]):not([data-scrolled="true"]) {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.ca-navbar:is([data-surface="photo"], [data-surface="inverse"]):not([data-scrolled="true"]) .ca-navbar__link {
+  color: var(--color-on-inverse);
+  opacity: 0.9;
+}
+
+.ca-navbar:is([data-surface="photo"], [data-surface="inverse"]):not([data-scrolled="true"]) .ca-navbar__link:hover {
+  opacity: 1;
+}
+
+.ca-navbar:is([data-surface="photo"], [data-surface="inverse"]):not([data-scrolled="true"]) .ca-navbar__brand {
+  color: var(--color-on-inverse);
+}
+
+.ca-navbar:is([data-surface="photo"], [data-surface="inverse"]):not([data-scrolled="true"]) .ca-navbar__toggle {
+  color: var(--color-on-inverse);
+}
+
+/*
  * A bar with more actions: the links fold into the menu below 64rem. The
  * ca-navbar-wide variant reads this class; container queries cannot read
  * custom properties, so the variable only records the breakpoint for tools.
  */
 @utility ca-navbar--roomy {
   @apply [--ca-navbar-collapse:64rem];
+}
+
+/*
+ * A floating pill bar: container queries adjust width and margin while
+ * keeping layout disjoint from core geometry.
+ */
+@utility ca-navbar--floating {
+  @apply [--ca-navbar-floating:1];
 }

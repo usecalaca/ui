@@ -62,6 +62,11 @@
 /* Host-set state: descendants of an app shell carrying data-collapsed. */
 @custom-variant ca-collapsed (&:where(.ca-app-shell[data-collapsed] *));
 
+/* The auth shell splits into panel and form column at 48rem of the
+ * viewport; narrower it centers the card alone. A container query cannot
+ * reach the shell's own root, and the frame always fills the viewport. */
+@custom-variant ca-auth-shell-wide (@media (min-width: 48rem));
+
 /* Open state for native elements ([open]), popovers (:popover-open) and Base UI ([data-open]). */
 @custom-variant ca-open (&[open], &:popover-open, &[data-open]);
 
